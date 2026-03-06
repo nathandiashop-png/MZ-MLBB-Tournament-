@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MZ MLBB 5 VS 5 Tournament Registration</title>
+    <style>
+        /* Background ကို အဖြူရောင် ပြောင်းလဲထားသည် */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff; 
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            position: relative;
+        }
+        .container {
+            background-color: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid #e2e8f0;
+            text-align: center; /* Logo နဲ့ Title ဗဟိုကျစေရန် */
+        }
+        
+        /* Logo Style ကို ပိုမိုလှပအောင် ပြင်ဆင်ထားသည် */
+        .logo {
+            width: 100px; /* အရွယ်အစား နည်းနည်း ထပ်ချဲ့ထားသည် */
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #0ea5e9;
+            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.2);
+        }
+        
+        h2 {
+            text-align: center;
+            color: #0ea5e9;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left; /* Form စာသားများ ဘယ်ကပ်ရန် */
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #1e293b;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Rank Selection Buttons Style */
+        .rank-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        .rank-btn {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.2s;
+            color: #475569;
+        }
+        .rank-btn:hover {
+            border-color: #38bdf8;
+            background-color: #f0f9ff;
+        }
+        .rank-btn.active {
+            background-color: #38bdf8;
+            color: white;
+            border-color: #0ea5e9;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #38bdf8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #0ea5e9;
+            transform: translateY(-2px);
+        }
+
+        /* Alert Modal */
+        #customAlert {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #ffffff;
+            color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+            z-index: 1000;
+            width: 80%;
+            max-width: 350px;
+            border: 2px solid #ef4444;
+            text-align: center;
+        }
+        #overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 999;
+        }
+        .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #ef4444;
+        }
+
+        /* Success Message Modal */
+        #successModal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #ffffff;
+            color: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.4);
+            z-index: 1001;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            border: 2px solid #10b981;
+        }
+        .group-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #0088cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div id="overlay"></div>
+<div id="customAlert">
+    <span class="close-btn" onclick="closeAlert()">×</span>
+    <p style="font-weight: bold; line-height: 1.6;">
+        ⚠️ သတိပေးချက် <br>
+        <span style="color: #ef4444;">@golden_brother_game.shop</span> Tiktok Acc လဲ Follow မထားပါက ပွဲမှ ပယ်ချပါမယ်။
+    </p>
+</div>
+
+<div id="successModal">
+    <h3 style="color: #10b981;">စာရင်းသွင်းမှု အောင်မြင်ပါသည် ✅</h3>
+    <p style="font-size: 0.9rem; line-height: 1.5; color: #475569;">
+        ပြိုင်ပွဲမှ ဝင်ခွင့်ရသူများကို Telegram Group မှာ ပြောပေးသွားပါမယ်။ <br><br>
+        <b>မှတ်ချက်:</b> အချက်အလက်များ တူနေပါက စာရင်းသွင်းပြီးသား ဖြစ်နေသည့်အတွက် ထပ်မံမကြိုးစားပါနဲ့တော့။ Telegram Group မှာ စောင့်ကြည့်ပေးပါ။
+    </p>
+    <a href="https://t.me/player_gp201" class="group-btn" target="_blank">Join Telegram Group</a>
+    <br><br>
+    <button onclick="closeSuccess()" style="cursor:pointer; border:none; background:none; color:#64748b; text-decoration:underline;">Close</button>
+</div>
+
+<div class="container">
+    <img src="https://i.postimg.cc/SNCVm1f5/Screenshot-2026-02-19-09-21-54-986-com-alightcreative-motion-edit.jpg" alt="MZ Logo" class="logo">
+    
+    <h2>MZ MLBB Tournament</h2>
+    <p style="text-align: center; color: #64748b; font-size: 0.8rem; margin-top: -15px; margin-bottom: 20px;">5 VS 5 Registration Form</p>
+    
+    <form id="regForm">
+        <div class="form-group">
+            <label for="gameid">Game ID ထည့်ပေးပါ</label>
+            <input type="text" id="gameid" placeholder="e.g. 12345678 (1234)" required>
+        </div>
+
+        <div class="form-group">
+            <label>Highest Rank (Select One)</label>
+            <div class="rank-container">
+                <button type="button" class="rank-btn" onclick="selectRank(this, 'Epic')">Epic</button>
+                <button type="button" class="rank-btn" onclick="selectRank(this, 'Legend')">Legend</button>
+                <button type="button" class="rank-btn" onclick="selectRank(this, 'Mythic')">Mythic</button>
+                <button type="button" class="rank-btn" onclick="selectRank(this, 'Mythical Glory')">Mythical Glory</button>
+                <button type="button" class="rank-btn" onclick="selectRank(this, 'Mythical Immortal')">Mythical Immortal</button>
+            </div>
+            <input type="hidden" id="selectedRank" required>
+        </div>
+
+        <div class="form-group">
+            <label for="telegram">Telegram Username ထည့်ပါ</label>
+            <input type="text" id="telegram" placeholder="@username" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tiktok">Tiktok Usernameထည့်ပါ</label>
+            <input type="text" id="tiktok" placeholder="@tiktok_username" required>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">စာရင်းသွင်းမည်</button>
+    </form>
+</div>
+
+<script>
+    function closeAlert() {
+        document.getElementById('customAlert').style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
+    }
+
+    function closeSuccess() {
+        document.getElementById('successModal').style.display = 'none';
+        document.getElementById('overlay').style.display = 'none';
+    }
+
+    function selectRank(btn, rankValue) {
+        document.querySelectorAll('.rank-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('selectedRank').value = rankValue;
+    }
+
+    const botToken = "7858270766:AAETCC1W6mIneY7-lhcrDvaNdcwaoRHcfEE";
+    const chatId = "7592705124";
+
+    document.getElementById('regForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const rank = document.getElementById('selectedRank').value;
+        if(!rank) {
+            alert("ကျေးဇူးပြု၍ Rank တစ်ခု ရွေးချယ်ပေးပါ။");
+            return;
+        }
+
+        const btn = document.getElementById('submitBtn');
+        btn.innerText = "Sending...";
+        btn.disabled = true;
+
+        const gameid = document.getElementById('gameid').value;
+        const telegram = document.getElementById('telegram').value;
+        const tiktok = document.getElementById('tiktok').value;
+
+        const message = `🎮 *New Tournament Entry*\n\n` +
+                        `🆔 Game ID: ${gameid}\n` +
+                        `⭐ Rank: ${rank}\n` +
+                        `✉️ Telegram: ${telegram}\n` +
+                        `🎵 Tiktok: ${tiktok}`;
+
+        const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+        
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                chat_id: chatId,
+                text: message,
+                parse_mode: 'Markdown'
+            })
+        })
+        .then(response => {
+            if(response.ok) {
+                // အောင်မြင်သွားရင် Success Modal ကို ပြသည်
+                document.getElementById('overlay').style.display = 'block';
+                document.getElementById('successModal').style.display = 'block';
+                document.getElementById('regForm').reset();
+                document.querySelectorAll('.rank-btn').forEach(b => b.classList.remove('active'));
+                document.getElementById('selectedRank').value = "";
+            } else {
+                alert("Error: ပို့လို့မရပါသဖြင့် ပြန်ကြိုးစားကြည့်ပါ။");
+            }
+        })
+        .catch(error => alert("Error ဖြစ်သွားပါပြီ။ Internet လိုင်းပြန်စစ်ပေးပါ။"))
+        .finally(() => {
+            btn.innerText = "Register Now";
+            btn.disabled = false;
+        });
+    });
+</script>
+
+</body>
+</html>
